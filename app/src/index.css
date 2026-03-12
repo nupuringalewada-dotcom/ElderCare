@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 25 95% 53%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 221 83% 53%;
+    --radius: 0.75rem;
+    
+    /* ElderCare Connect Brand Colors */
+    --eldercare-orange: #F97316;
+    --eldercare-orange-dark: #EA580C;
+    --eldercare-blue: #1E3A5F;
+    --eldercare-blue-light: #3B82F6;
+    --eldercare-green: #22C55E;
+    --eldercare-red: #EF4444;
+    --eldercare-bg: #F0F9FF;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
+@layer components {
+  /* ElderCare Connect Button Styles */
+  .btn-primary-orange {
+    @apply bg-[#F97316] text-white px-8 py-3 rounded-full font-semibold 
+           transition-all duration-300 hover:bg-[#EA580C] hover:shadow-lg
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-primary-blue {
+    @apply bg-[#1E3A5F] text-white px-8 py-3 rounded-full font-semibold 
+           transition-all duration-300 hover:bg-[#152A45] hover:shadow-lg
+           active:scale-95;
+  }
+  
+  .btn-outline-orange {
+    @apply border-2 border-[#F97316] text-[#F97316] px-8 py-3 rounded-full font-semibold 
+           transition-all duration-300 hover:bg-[#F97316] hover:text-white
+           active:scale-95;
+  }
+  
+  .btn-learn-more {
+    @apply bg-[#F97316] text-white px-6 py-2 rounded-full font-medium text-sm
+           transition-all duration-300 hover:bg-[#EA580C] hover:shadow-md
+           active:scale-95;
+  }
+  
+  /* Card Styles */
+  .service-card {
+    @apply bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-300 
+           hover:shadow-xl hover:-translate-y-1;
+  }
+  
+  .contact-card {
+    @apply bg-white rounded-xl shadow-md p-6 flex items-start gap-4 
+           transition-all duration-300 hover:shadow-lg;
+  }
+  
+  /* Form Input Styles */
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-200 rounded-xl 
+           focus:outline-none focus:ring-2 focus:ring-[#F97316] focus:border-transparent
+           transition-all duration-200;
+  }
+  
+  /* Navigation Link */
+  .nav-link {
+    @apply text-gray-700 font-medium hover:text-[#F97316] transition-colors duration-200;
+  }
+  
+  .nav-link-active {
+    @apply text-[#F97316] font-semibold border-b-2 border-[#F97316];
+  }
+}
+
+@layer utilities {
+  .text-gradient-orange {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#F97316] to-[#EA580C];
+  }
+  
+  .bg-gradient-sky {
+    background: linear-gradient(180deg, #E0F2FE 0%, #F0F9FF 50%, #FFFFFF 100%);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* Animation for OTP input */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.animate-shake {
+  animation: shake 0.3s ease-in-out;
+}
+
+/* Pulse animation for SOS button */
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  50% { box-shadow: 0 0 0 20px rgba(239, 68, 68, 0); }
+}
+
+.animate-pulse-red {
+  animation: pulse-red 2s infinite;
+}
